@@ -1,0 +1,15 @@
+# Ignore the virtual environment
+venv/
+
+# Ignore the secret credentials file
+.env
+
+# Ignore large datasets
+data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS-specific files
+.DS_Store
