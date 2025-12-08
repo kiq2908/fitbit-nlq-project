@@ -69,8 +69,6 @@ python .\check_db.py
 - **Sleep** (2 tables): Daily summaries, minute-level stages
 - **Body Metrics** (1 table): Weight logs
 
-See [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) for complete details.
-
 ---
 
 ## Project Goals
@@ -94,32 +92,29 @@ Build a system that allows users to:
 - OpenAI: default model gpt-4o-mini
 - Google Gemini: default model gemini-2.5-flash (configurable)
 
-See [PROVIDER_SETUP.md](PROVIDER_SETUP.md) for details.
-
 ---
 
 ## Project Structure
 
 ```
 fitbit-nlq-project/
-├── nlq_brain.py           # NL→SQL brain (prompt→LLM→SQL), execution safety
-├── streamlit_app.py       # Streamlit UI (NL and SQL modes)
-├── check_db.py            # Database inspection utility
-├── data_upload.py         # Recursive CSV→Postgres importer
-├── unify_table.py         # Create *_unified tables across date ranges
-├── fix_data_types.py      # Convert TEXT→DATE/TIMESTAMP, add indexes
-├── PROVIDER_SETUP.md      # How to switch OpenAI/Gemini providers
-├── demo_queries.txt       # Sample NL questions for demos
-├── test_clean_sql.py      # Unit test for SQL fence stripping
-├── .env.example           # Template for environment variables (no secrets)
-├── requirements.txt       # Python dependencies
-├── Dockerfile             # Container configuration
-└── data/                  # CSV source files (not in git)
+├── nlq_brain.py                     # NL→SQL brain (prompt→LLM→SQL), execution safety
+├── streamlit_app.py                 # Streamlit UI (NL and SQL modes)
+├── check_db.py                      # Database inspection utility
+├── data_upload.py                   # Recursive CSV→Postgres importer
+├── unify_table.py                   # Create *_unified tables across date ranges
+├── fix_data_types.py                # Convert TEXT→DATE/TIMESTAMP, add indexes
+├── PROVIDER_SETUP.md                # How to switch OpenAI/Gemini providers
+├── demo_queries.txt                 # Sample NL questions for demos
+├── test_clean_sql.py                # Unit test for SQL fence stripping
+├── .env.example                     # Template for environment variables (no secrets)
+├── requirements.txt                 # Python dependencies
+├── Dockerfile                       # Container configuration
+├── data/                            # CSV source files (not in git)
+├── gold_standard_test_suite.json    # Test plan for evaluate_gold_standard.py
+├── evaluate_gold_standard.py        # Test plan for accuracy evaluation
+└── data/                            # CSV source files (not in git)
 ```
-
-See [DIRECTORY_STRUCTURE.md](DIRECTORY_STRUCTURE.md) for detailed breakdown.
-
----
 
 ## Run the App
 
@@ -139,8 +134,6 @@ LLM_PROVIDER=openai   # or gemini
 OPENAI_API_KEY=...
 GOOGLE_API_KEY=...
 ```
-
-See [PROVIDER_SETUP.md](PROVIDER_SETUP.md) for full guidance.
 
 ## Utilities & Scripts
 
