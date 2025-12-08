@@ -18,10 +18,6 @@ This directory contains a demonstration of the Fitbit NLQ (Natural Language Quer
 
 ---
 
-![Query Result4](./Screenshot%202025-11-17%20222932.png)
-
----
-
 ![Query Result5](./Screenshot%202025-11-17%20223855.png)
 
 ---
