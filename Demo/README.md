@@ -24,3 +24,15 @@ This directory contains a demonstration of the Fitbit NLQ (Natural Language Quer
 
 ### 2. Only SELECT query is allowed
 ![Nonselect](./Screenshot%202025-11-17%20224008.png)
+
+### 3. Testing against the gold_standard_test_suite.json
+
+![test1](./test1.png)
+
+---
+
+![test2](./test2.png)
+
+---
+
+![test3](./test3.png)
