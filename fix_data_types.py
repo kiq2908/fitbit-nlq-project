@@ -2,19 +2,10 @@ import os
 from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
-# ---
-# ⚙️ 1. YOUR CONFIGURATION
-# ---
-# This is the only part you need to edit.
-# Tell the script which tables and columns to convert.
-#
-# "table_name": [
-#   {"column": "column_name", "type": "TARGET_TYPE", "index": True/False},
-# ]
-#
-# - "type" can be DATE, TIMESTAMP, or any other SQL type.
-# - "index": True will create an index on that column to make queries fast.
-#
+
+
+# This dictionary maps which table that type-mapping operation will be performed on
+# and  specify the operations 
 TYPE_MAPPING = {
     "dailyactivity_merged_unified": [
         {"column": "activity_date", "type": "DATE", "index": True}
@@ -29,8 +20,8 @@ TYPE_MAPPING = {
         {"column": "date", "type": "TIMESTAMP", "index": True}
     ],
     
-    # --- ADD YOUR OTHER TABLES HERE ---
-    # Example for other tables (you'll need to confirm column names)
+    # OTHER TABLES. Not needed for now
+    # Example for other tables (Will need to confirm column names)
     #
     # "dailycalories_merged_unified": [
     #     {"column": "activityday", "type": "DATE", "index": True}
@@ -46,9 +37,6 @@ TYPE_MAPPING = {
     # ]
 }
 
-# ---
-# 🐍 2. SCRIPT LOGIC (No need to edit below)
-# ---
 
 # Load environment variables
 load_dotenv()
@@ -61,10 +49,9 @@ db_name = os.getenv("DB_NAME")
 DB_CONNECTION_STRING = f"postgresql://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}"
 
 def fix_data_types(engine, mapping):
-    """
-    Loops through the TYPE_MAPPING and applies an ALTER TABLE
-    command for each entry in a single transaction.
-    """
+    # Loops through the TYPE_MAPPING and applies an ALTER TABLE
+    # command for each entry in a single transaction.
+    
     # Run all commands in a single transaction.
     # If one fails (e.g., bad data), all changes are rolled back.
     with engine.begin() as conn:
@@ -76,7 +63,7 @@ def fix_data_types(engine, mapping):
                 target_type = item["type"]
                 create_index = item.get("index", False) # Default to False if not set
 
-                # --- 1. Alter Column Type ---
+                # Changing Column Type
                 print(f"  -> Altering '{col_name}' to {target_type}...")
                 
                 # We use :: to CAST the old value.
@@ -95,7 +82,7 @@ def fix_data_types(engine, mapping):
                     # This exception will cause the transaction to roll back.
                     raise
                 
-                # --- 2. Create Index ---
+                # Create Index 
                 if create_index:
                     index_name = f"idx_{table_name}_{col_name}"
                     print(f"  -> Creating index '{index_name}'...")
@@ -117,7 +104,6 @@ def fix_data_types(engine, mapping):
             
             print(f"--- Finished Table: {table_name} ---\n")
 
-# --- Main Script ---
 if __name__ == "__main__":
     if not TYPE_MAPPING:
         print("TYPE_MAPPING is empty. Please edit the script to define conversions.")
