@@ -10,31 +10,25 @@ This directory contains a demonstration of the Fitbit NLQ (Natural Language Quer
 
 ---
 
-### 2. Data Query Interface
-
-![Data Query Interface](./Screenshot%202025-11-17%20190303.png)
-
----
-
-### 3. Example Query Result
+### 2. Example Query Result
 
 ![Query Result](./Screenshot%202025-11-17%20191150.png)
 
 ---
 
-### 4. Advanced Query Options
+### 3. Advanced Query Options
 
 ![Advanced Query Options](./Screenshot%202025-11-17%20191311.png)
 
 ---
 
-### 5. Settings Menu
+### 4. Settings Menu
 
 ![Settings Menu](./Screenshot%202025-11-17%20222932.png)
 
 ---
 
-### 6. Data Visualizations
+### 5. Data Visualizations
 
 ![Data Visualizations](./Screenshot%202025-11-17%20223855.png)
 
