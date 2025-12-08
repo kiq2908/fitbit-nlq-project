@@ -2,3 +2,9 @@ pandas
 sqlalchemy
 psycopg2-binary
 python-dotenv
+streamlit
+langchain
+openai
+langchain-openai
+langchain-google-genai
+langchain-community
