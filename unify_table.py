@@ -1,33 +1,32 @@
+# Import necessary libraries
 import os
 from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 from collections import defaultdict
 
-# --- Configuration ---
-# 1. Load environment variables from .env file
+#  Load environment variables from .env file
 load_dotenv()
 
-# 2. Read credentials from environment
+# 2. Read credentials from environment variables
 db_user = os.getenv("DB_USER")
 db_pass = os.getenv("DB_PASSWORD")
 db_host = os.getenv("DB_HOST")
 db_port = os.getenv("DB_PORT")
 db_name = os.getenv("DB_NAME")
 
-# 3. Create the database connection string
+# Create the database connection string
 DB_CONNECTION_STRING = f"postgresql://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}"
 
-# 4. Define the prefixes to remove
-# These are the unique parts of your folder names
+# Define the prefixes to remove
+# These are the unique parts of the folder names
 PREFIXES_TO_CLEAN = [
     "3_12_to_4_11_",
     "4_11_to_5_12_"
 ]
 
 def get_table_groups(engine):
-    """
-    Queries the database and groups tables by their 'base name'.
-    """
+    # Queries the database and groups tables by their 'base name'.
+    
     table_groups = defaultdict(list)
     
     with engine.connect() as conn:
@@ -43,10 +42,10 @@ def get_table_groups(engine):
             table_name = row[0]
             base_name = table_name
             
-            # Check if the table has one of our prefixes
+            # Check if the table has one of the prefixes
             for prefix in PREFIXES_TO_CLEAN:
                 if table_name.startswith(prefix):
-                    # If it does, the base name is the part *after* the prefix
+                    # If it does, the base name is the part after the prefix
                     base_name = table_name.replace(prefix, "")
                     break # Stop checking prefixes for this table
             
@@ -61,9 +60,8 @@ def get_table_groups(engine):
     return table_groups
 
 def unify_tables(engine, table_groups):
-    """
-    Creates new unified tables and drops the old ones in a transaction.
-    """
+    # Creates new unified tables and drops the old ones in a transaction.
+
     # Use a transaction (engine.begin())
     # This ensures that if any step fails, the whole operation is
     # rolled back. We won't be left with half-deleted tables.
@@ -75,28 +73,25 @@ def unify_tables(engine, table_groups):
             print(f"Processing group: {base_name}")
             print(f"  -> Creating {unified_table_name}...")
             
-            # 1. Make the script re-runnable by dropping the new table if it exists
+            # Make the script re-runnable by dropping the new table if it exists
             conn.execute(text(f"DROP TABLE IF EXISTS {unified_table_name};"))
             
-            # 2. Build the 'UNION ALL' query
-            # This creates a list like:
-            # ["SELECT * FROM 3_12_to_4_11_dailyactivity_merged", "SELECT * FROM 4_11_to_5_12_dailyactivity_merged"]
+            # Build the 'UNION ALL' query
             select_statements = [f"SELECT * FROM \"{tbl}\"" for tbl in old_tables]
             union_query = " UNION ALL ".join(select_statements)
             
-            # 3. Build the full CREATE TABLE command
+            # Build the full CREATE TABLE command
             create_sql = text(f"CREATE TABLE {unified_table_name} AS ( {union_query} );")
             conn.execute(create_sql)
             print(f"  -> Successfully created {unified_table_name}.")
             
-            # 4. Build and run the DROP TABLE commands
+            # Build and run the DROP TABLE commands
             print(f"  -> Dropping old tables: {', '.join(old_tables)}")
             for old_table in old_tables:
                 conn.execute(text(f"DROP TABLE \"{old_table}\";"))
             
             print(f"  -> Done with group {base_name}.\n")
 
-# --- Main Script ---
 if __name__ == "__main__":
     try:
         engine = create_engine(DB_CONNECTION_STRING)
